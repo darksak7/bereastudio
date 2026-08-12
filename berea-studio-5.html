@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berea Studio | Estudio Bíblico</title>
+  <meta name="description" content="Berea Studio: una aplicación para estudiar la Biblia con profundidad, orden y propósito.">
+  <style>
+    :root{
+      --navy:#0b1f3a;
+      --blue:#174a7e;
+      --gold:#d6a84f;
+      --cream:#f7f4ed;
+      --white:#ffffff;
+      --text:#172033;
+      --muted:#667085;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);
+      background:var(--cream);
+      line-height:1.6;
+    }
+    .container{width:min(1120px,92%);margin:auto}
+    header{
+      position:sticky;top:0;z-index:20;
+      background:rgba(11,31,58,.94);
+      backdrop-filter:blur(12px);
+      color:white;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}
+    .logo{
+      width:46px;height:46px;border-radius:13px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--gold),#f1d48c);
+      color:var(--navy);font-weight:900;font-size:22px;
+      box-shadow:0 8px 25px rgba(0,0,0,.2);
+    }
+    .brand strong{font-size:20px;letter-spacing:.2px}
+    .brand span{display:block;font-size:11px;color:#c8d3e3;letter-spacing:2px;text-transform:uppercase}
+    .nav-btn{
+      text-decoration:none;color:var(--navy);background:var(--gold);
+      padding:10px 18px;border-radius:999px;font-weight:800;
+    }
+    .hero{
+      min-height:680px;
+      display:flex;align-items:center;
+      background:
+        radial-gradient(circle at 80% 20%,rgba(214,168,79,.20),transparent 30%),
+        linear-gradient(135deg,#07182d 0%,#0b2b50 60%,#174a7e 100%);
+      color:white;overflow:hidden;
+    }
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:90px 0}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:8px;
+      color:#f2d58f;text-transform:uppercase;letter-spacing:2.5px;
+      font-size:12px;font-weight:800;margin-bottom:18px;
+    }
+    h1{font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-3px;margin-bottom:24px}
+    h1 em{font-style:normal;color:var(--gold)}
+    .hero p{font-size:19px;color:#d8e2ee;max-width:650px;margin-bottom:32px}
+    .actions{display:flex;flex-wrap:wrap;gap:14px}
+    .primary,.secondary{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:15px 23px;border-radius:12px;text-decoration:none;font-weight:800;
+      transition:.2s transform,.2s box-shadow;
+    }
+    .primary{background:var(--gold);color:var(--navy);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+    .secondary{border:1px solid rgba(255,255,255,.3);color:white}
+    .primary:hover,.secondary:hover{transform:translateY(-2px)}
+    .book-card{
+      position:relative;max-width:410px;margin:auto;
+      background:linear-gradient(145deg,#fff,#eee9dc);
+      color:var(--navy);padding:38px;border-radius:24px;
+      box-shadow:0 30px 70px rgba(0,0,0,.32);
+      transform:rotate(2deg);
+    }
+    .book-card:before{
+      content:"";position:absolute;left:0;top:0;bottom:0;width:10px;
+      background:var(--gold);border-radius:24px 0 0 24px;
+    }
+    .book-mark{font-size:58px;margin-bottom:12px}
+    .book-card h2{font-family:Georgia,serif;font-size:38px;line-height:1.1;margin-bottom:10px}
+    .book-card p{color:#667085}
+    .verse{margin-top:24px;padding-top:20px;border-top:1px solid #d8d2c5;font-family:Georgia,serif;font-size:15px}
+    section{padding:90px 0}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 48px}
+    .section-head .eyebrow{color:var(--blue)}
+    h2{font-size:clamp(32px,5vw,48px);line-height:1.1;margin-bottom:14px;color:var(--navy)}
+    .section-head p{color:var(--muted)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .feature{
+      background:white;border:1px solid #e7e2d7;border-radius:20px;padding:30px;
+      box-shadow:0 12px 30px rgba(11,31,58,.06)
+    }
+    .icon{
+      width:52px;height:52px;border-radius:14px;background:#eef4fa;color:var(--blue);
+      display:grid;place-items:center;font-size:24px;margin-bottom:20px
+    }
+    .feature h3{font-size:21px;color:var(--navy);margin-bottom:8px}
+    .feature p{color:var(--muted)}
+    .about{background:white}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+    .quote{
+      background:var(--navy);color:white;border-radius:26px;padding:42px;
+      position:relative;overflow:hidden
+    }
+    .quote:after{content:"BEREA";position:absolute;right:-30px;bottom:-25px;font-size:100px;font-weight:900;color:rgba(255,255,255,.04)}
+    .quote p{font-family:Georgia,serif;font-size:26px;line-height:1.35}
+    .quote small{display:block;margin-top:20px;color:#d6a84f;font-weight:700}
+    .about-copy p{color:var(--muted);margin:15px 0}
+    .cta{
+      background:linear-gradient(135deg,var(--blue),var(--navy));
+      color:white;text-align:center;
+    }
+    .cta h2{color:white}
+    .cta p{max-width:650px;margin:0 auto 28px;color:#d9e5f1}
+    footer{background:#061426;color:#aebccc;padding:28px 0}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    footer strong{color:white}
+    .admin-note{
+      font-size:12px;color:#8293a7;margin-top:18px
+    }
+    @media(max-width:800px){
+      .hero-grid,.about-grid{grid-template-columns:1fr}
+      .hero{min-height:auto}
+      .hero-grid{padding:70px 0}
+      .features{grid-template-columns:1fr}
+      .book-card{margin-top:10px}
+      .nav-btn{display:none}
+      h1{letter-spacing:-2px}
+      .footer-inner{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">
+        <div class="logo">B</div>
+        <div>
+          <strong>Berea Studio</strong>
+          <span>Estudio Bíblico</span>
+        </div>
+      </a>
+      <a class="nav-btn" href="#app">Entrar a la aplicación</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">✦ Conoce • Estudia • Profundiza</div>
+        <h1>La Palabra de Dios, <em>estudiada</em> con propósito.</h1>
+        <p>
+          Bienvenido a <strong>Berea Studio</strong>, un espacio creado para quienes
+          desean ir más allá de leer la Biblia: descubrir su contexto, comprender
+          sus enseñanzas y crecer en el conocimiento de la Palabra.
+        </p>
+        <div class="actions">
+          <a class="primary" href="https://bereastudio.lovable.app/" target="_blank" rel="noopener">
+            📖 Comenzar a estudiar
+          </a>
+          <a class="secondary" href="#sobre-berea">Conocer Berea</a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <div class="book-mark">📖</div>
+        <h2>Berea<br>Studio</h2>
+        <p>Un lugar para estudiar la Escritura con un corazón dispuesto a aprender.</p>
+        <div class="verse">
+          “Y estos eran más nobles... pues recibieron la palabra con toda solicitud,
+          escudriñando cada día las Escrituras.”
+          <br><strong>Hechos 17:11</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-berea">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">¿Qué encontrarás?</div>
+        <h2>Estudia la Biblia de una manera diferente</h2>
+        <p>
+          Berea Studio busca ayudarte a convertir tu tiempo de estudio bíblico
+          en un momento de descubrimiento, reflexión y crecimiento.
+        </p>
+      </div>
+
+      <div class="features">
+        <article class="feature">
+          <div class="icon">🔎</div>
+          <h3>Profundiza</h3>
+          <p>Explora el significado de los textos bíblicos y descubre detalles que pueden enriquecer tu estudio.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">📚</div>
+          <h3>Aprende</h3>
+          <p>Organiza tus momentos de estudio y desarrolla una comprensión más clara y sólida de las Escrituras.</p>
+        </article>
+        <article class="feature">
+          <div class="icon">✝️</div>
+          <h3>Crece</h3>
+          <p>Conecta lo que aprendes con tu vida diaria y fortalece tu caminar en la fe.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="container about-grid">
+      <div class="quote">
+        <p>“Escudriñando cada día las Escrituras para ver si estas cosas eran así.”</p>
+        <small>Hechos 17:11</small>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">El espíritu de Berea</div>
+        <h2>Una invitación a buscar la verdad en la Palabra</h2>
+        <p>
+          El nombre <strong>Berea</strong> está inspirado en los habitantes de Berea
+          mencionados en Hechos 17:11. Ellos recibieron el mensaje con disposición
+          y examinaban diariamente las Escrituras.
+        </p>
+        <p>
+          Esa es la esencia de Berea Studio: acercarnos a la Biblia con humildad,
+          curiosidad y deseo genuino de aprender.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="app">
+    <div class="container">
+      <h2>¿Listo para comenzar?</h2>
+      <p>
+        Entra a Berea Studio y comienza tu tiempo de estudio bíblico.
+        Tu próximo descubrimiento puede estar a una página de distancia.
+      </p>
+      <a class="primary" href="https://bereastudio.lovable.app/" target="_blank" rel="noopener">
+        📖 Entrar a Berea Studio
+      </a>
+      <div class="admin-note">
+        Para conectar tu aplicación, reemplaza “https://bereastudio.lovable.app/”
+        por el enlace real de Berea Studio en los dos botones.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div><strong>Berea Studio</strong> · Estudio Bíblico</div>
+    <div>“Escudriñad las Escrituras.” — Juan 5:39</div>
+  </div>
+</footer>
+
+</body>
+</html>
